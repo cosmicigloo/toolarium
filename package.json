@@ -1,0 +1,49 @@
+{
+  "name": "toolarium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toolarium — 20 free, private, in-browser tools for PDFs, images, QR codes, text and more. Created by @cosmicigloo.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "sync:vendor": "node scripts/sync-vendor.mjs",
+    "postinstall": "node scripts/sync-vendor.mjs",
+    "predev": "node scripts/sync-vendor.mjs",
+    "prebuild": "node scripts/sync-vendor.mjs",
+    "postbuild": "node scripts/postbuild.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "heic2any": "^0.0.4",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
