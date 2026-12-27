@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
+import { PdfWebPromo } from "@/components/tools/pdf-web-promo";
 import { Busy, Notice } from "@/components/tools/ui";
 import { canvasToBlob, createCanvas, get2dContext } from "@/lib/image";
 import { destroyPdf, isPdfPasswordError, loadPdf, type PdfDocumentProxy } from "@/lib/pdfjs";
@@ -807,6 +808,7 @@ export function PdfEditor() {
             />
           )}
           {error ? <Notice tone="error">{error}</Notice> : null}
+          <PdfWebPromo />
         </div>
       </div>
     );
@@ -903,6 +905,11 @@ export function PdfEditor() {
             {exporting ? <Busy label="Exporting…" /> : <><Download size={14} aria-hidden="true" /> Export PDF</>}
           </button>
         </div>
+      </div>
+
+      {/* PDF-Web cross-promo */}
+      <div className="border-b border-line bg-surface-2 px-3 py-2.5 sm:px-4">
+        <PdfWebPromo />
       </div>
 
       {/* Toolbar */}

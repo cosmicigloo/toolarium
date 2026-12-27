@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
+import jsQR from "jsqr";
 import QRCode from "qrcode";
 import sharp from "sharp";
 
@@ -96,4 +97,10 @@ export async function makeQuadrantPng(): Promise<Buffer> {
 /** Create a QR code PNG for the scanner test. */
 export async function makeQrPng(text: string, width = 512): Promise<Buffer> {
   return QRCode.toBuffer(text, { type: "png", width, margin: 2, errorCorrectionLevel: "M" });
+}
+
+/** Decode the text stored in a QR code PNG (or any sharp-readable image). */
+export async function decodeQrPng(buffer: Buffer): Promise<string | null> {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  return jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data ?? null;
 }

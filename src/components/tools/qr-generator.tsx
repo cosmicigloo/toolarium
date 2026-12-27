@@ -33,7 +33,7 @@ export function QrGenerator() {
   const [email, setEmail] = useState({ to: "", subject: "", body: "" });
   const [sms, setSms] = useState({ phone: "", message: "" });
 
-  const [size, setSize] = useState(512);
+  const size = 256;
   const [ecc, setEcc] = useState<Ecc>("M");
   const [margin, setMargin] = useState(2);
   const [fg, setFg] = useState("#111827");
@@ -76,6 +76,10 @@ export function QrGenerator() {
           color: { dark: fg, light: bg },
         };
         await QRCode.toCanvas(canvas, payload, options);
+        // qrcode.toCanvas sets inline pixel dimensions on the canvas element, which can
+        // overflow the preview container on smaller screens.
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
         const svgString = await QRCode.toString(payload, { ...options, type: "svg" });
         if (cancelled) return;
         setSvg(svgString);
@@ -313,10 +317,8 @@ export function QrGenerator() {
                   <label htmlFor="qr-size" className="label">
                     PNG size
                   </label>
-                  <select id="qr-size" value={size} onChange={(event) => setSize(Number(event.target.value))} className="select select-sm">
+                  <select id="qr-size" value={size} disabled className="select select-sm">
                     <option value={256}>256 × 256 px</option>
-                    <option value={512}>512 × 512 px</option>
-                    <option value={1024}>1024 × 1024 px</option>
                   </select>
                 </div>
                 <div>
@@ -414,7 +416,12 @@ export function QrGenerator() {
                     <p className="text-sm text-ink-3">Fill in the fields to see your QR code.</p>
                   </div>
                 ) : (
-                  <canvas ref={canvasRef} className="block h-full w-full rounded-lg object-contain" data-testid="qr-canvas" aria-label="QR code preview" />
+                  <canvas
+                    ref={canvasRef}
+                    className="block max-h-full max-w-full rounded-lg object-contain"
+                    data-testid="qr-canvas"
+                    aria-label="QR code preview"
+                  />
                 )}
               </div>
 
@@ -437,7 +444,10 @@ export function QrGenerator() {
                   <FileCode2 size={14} aria-hidden="true" /> SVG
                 </button>
               </div>
-              <p className="mt-3 break-all rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[0.68rem] leading-relaxed text-ink-3">
+              <p
+                className="mt-3 break-all rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[0.68rem] leading-relaxed text-ink-3"
+                data-testid="qr-payload"
+              >
                 {payload || "—"}
               </p>
               <p className="mt-2 text-[0.72rem] leading-relaxed text-ink-3">

@@ -322,18 +322,18 @@ export const tools: Tool[] = [
     icon: QrCode,
     tagline: "Create crisp QR codes for links, Wi-Fi and more.",
     description:
-      "Generate static QR codes for URLs, text, Wi-Fi networks, emails and SMS. Customize colors and size, then download PNG or SVG — your codes never expire.",
+      "Generate static QR codes for URLs, text, Wi-Fi networks, emails and SMS. Customize colors and error correction, then download a PNG or SVG — your codes never expire.",
     tags: ["URL", "Wi-Fi", "SVG"],
     keywords: ["qr code generator", "wifi qr code", "qr code png", "qr code svg", "create qr code", "free qr code"],
     popular: true,
     highlights: [
       "URL, text, Wi-Fi, email and SMS presets",
       "Custom foreground and background colors",
-      "Download print-ready SVG or high-resolution PNG",
+      "Download a 256 × 256 PNG or print-ready SVG",
     ],
     howTo: [
       "Choose what the QR code should contain and fill in the fields.",
-      "Adjust size, colors and error correction if you like.",
+      "Adjust colors and error correction if you like.",
       "Download as PNG or SVG — the code is static and never expires.",
     ],
   },

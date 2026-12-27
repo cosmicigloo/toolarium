@@ -124,7 +124,7 @@ test.describe("JSON Formatter", () => {
     expect(await output.inputValue()).toBe('{"b":1,"a":{"d":2,"c":3},"list":[3,{"z":1,"y":2}]}');
 
     const downloaded = await downloadFile(page, () =>
-      page.locator("button", { hasText: /^Download$/ }).click(),
+      page.getByRole("button", { name: "Download", exact: true }).click(),
     );
     expect(downloaded.name).toBe("toolarium-min.json");
     expect(downloaded.buffer.toString("utf8")).toBe('{"b":1,"a":{"d":2,"c":3},"list":[3,{"z":1,"y":2}]}');
@@ -329,7 +329,8 @@ test.describe("Password Generator", () => {
     await page.getByTestId("password-numbers").check();
     await page.getByTestId("password-symbols").check();
     await page.getByLabel("Exclude ambiguous characters").check();
-    await page.getByRole("button", { name: "64", exact: true }).click();
+    // The length slider goes up to 64 even though the quick chips stop at 48.
+    await page.getByTestId("password-length").fill("64");
     const long = (await output.textContent()) as string;
     expect(long).toHaveLength(64);
     expect(long).not.toMatch(/[Il1O0o]/);
@@ -350,7 +351,9 @@ test.describe("Password Generator", () => {
     expect(words).toHaveLength(5);
     for (const word of words) expect(word).toMatch(/^[A-Z][a-z]+(\d{2})?$/);
     expect(words.filter((word) => /\d{2}$/.test(word))).toHaveLength(1);
-    await expect(page.getByTestId("password-strength")).toContainText("Excellent");
+    // Five dictionary words plus a two-digit number lands around 46 bits.
+    await expect(page.getByTestId("password-strength")).toContainText("Fair");
+    await expect(page.getByTestId("password-strength")).toContainText("46 bits of entropy");
 
     // Turn off capitals and numbers, switch to spaces: plain lowercase words.
     await page.getByLabel("Capitalize each word").uncheck();
@@ -373,6 +376,7 @@ test.describe("Password Generator", () => {
     await page.locator("#passphrase-words").fill("8");
     const eight = ((await output.textContent()) as string).split(" ");
     expect(eight).toHaveLength(8);
+    await expect(page.getByTestId("password-strength")).toContainText("Good");
     await expect(page.getByTestId("password-strength")).toContainText("bits of entropy");
   });
 });

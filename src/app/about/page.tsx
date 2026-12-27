@@ -34,7 +34,7 @@ export default function AboutPage() {
       </section>
 
       <div className="site-container grid gap-6 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <article className="card prose-page p-6 sm:p-9">
+        <article className="card prose-page min-w-0 p-5 sm:p-9">
           <h2>Why Toolarium exists</h2>
           <p>
             Most “free online tools” make you upload private documents to a stranger’s server, wait in a queue, create an
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </p>
         </article>
 
-        <aside className="space-y-5">
+        <aside className="min-w-0 space-y-5">
           <section className="card p-6">
             <div className="flex items-center gap-3">
               <LogoMark className="h-11 w-11" />

@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
+import { PdfWebPromo } from "@/components/tools/pdf-web-promo";
 import { Busy, Notice } from "@/components/tools/ui";
 import {
   destroyPdf,
@@ -396,6 +397,7 @@ export function PdfViewer() {
             />
           )}
           {error ? <Notice tone="error">{error}</Notice> : null}
+          <PdfWebPromo />
         </div>
       </div>
     );
@@ -474,6 +476,10 @@ export function PdfViewer() {
             Open another
           </button>
         </div>
+      </div>
+
+      <div className="border-b border-line bg-surface-2 p-3 sm:px-4">
+        <PdfWebPromo />
       </div>
 
       <div className="flex flex-col lg:flex-row">
